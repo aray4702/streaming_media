@@ -47,6 +47,7 @@ Background research:
 3. [WebRTC footprint](docs/03-webrtc-footprint.md): binary and RAM size of libwebrtc and lighter alternatives.
 4. [Call data flow](docs/04-webrtc-call-data-flow.md): how media moves through a one-on-one call, from setup through send, receive and the feedback loop.
 5. [Streaming options](docs/05-streaming-options.md): passthrough, bitrate ladder, live re-encode and simulcast/SVC for streaming a video file, and when each one fits.
+6. [Streaming protocols compared](docs/06-streaming-protocols-compared.md): WebRTC, HLS/DASH and their low-latency modes, and MoQ, compared by application, test scenarios, problems solved, metrics and benchmarks, and providers.
 
 The library:
 
