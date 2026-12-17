@@ -103,6 +103,19 @@ transcoding.
   packets, rewriting SSRC, sequence numbers and timestamps so the receiver
   sees one continuous stream. It switches streams only at a keyframe, and
   asks the sender for one (PLI or FIR) when it needs to switch.
+- **The SFU as an RTP switch.** The same forwarding point does two jobs:
+  - *Layer switcher.* It picks a simulcast stream or SVC layer per
+    receiver, switches at a keyframe (or at a layer switch point for SVC),
+    and rewrites sequence numbers and timestamps so the switch leaves no
+    gap the receiver would treat as loss.
+  - *Reorder buffer.* It has to handle packets that arrive out of order.
+    Late packets from the stream it just left are dropped, not forwarded
+    with rewritten numbers. It keeps recent packets so it can answer NACKs
+    itself instead of asking the sender. It can also hold packets briefly
+    and forward them in order. Holding adds that delay for every receiver,
+    so most SFUs forward on arrival and leave reordering to each
+    receiver's jitter buffer. They hold only to find frame boundaries, and
+    a complete keyframe, before a switch.
 - **SVC.** The sender produces one bitstream with dependent layers:
   temporal layers (frame rate) and, with VP9 or AV1, spatial layers
   (resolution). The SFU drops the packets of the higher layers instead of
